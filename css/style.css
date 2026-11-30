@@ -836,14 +836,81 @@ hr::before {
     }
 }
 /* ----- ▲ レイアウト　ここまで ▲ ----- */
-.box-003 {
-    max-width: 400px;
-    margin: 0 auto;
-    padding: 1em 1.5em;
-    box-shadow: 0 4px 4px rgb(0 0 0 / 5%), 0 2px 3px -2px rgb(0 0 0 / 1%);
-    background-image: linear-gradient(transparent calc(100% - 1px), #e6edf3 50%, #e6edf3), linear-gradient(90deg, transparent calc(100% - 1px), #e6edf3 50%, #e6edf3);
-    background-size: 15px 15px;
-    background-repeat: repeat;
-    background-color: #ffffff;
-    color: #000000;
+/* 全体の幅管理 */
+.update-wrap {
+  width: 100%;
+  max-width: 500px;          /* PCでの最大幅 */
+  font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+}
+
+/* タイトル部分（不要ならHTMLごと消してOK） */
+.update-title {
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 0.08em;    /* 文字間隔を少し広げてナチュラルに */
+  color: #6a9fb5;            /* 落ち着いたくすみ水色 */
+  margin-bottom: 6px;
+  padding-left: 4px;
+}
+
+/* 更新履歴のスクロール枠 */
+.update-box {
+  width: 100%;
+  height: 150px;             /* ボックスの高さ */
+  overflow-y: auto;          /* 縦スクロール */
+  padding: 14px 18px;
+  border: 1px solid #cce3ec; /* 優しい水色の枠線 */
+  border-radius: 10px;       /* 少し大きめの角丸で柔らかく */
+  background-color: #f6fbfd; /* ほんのり水色がかった白背景 */
+  box-sizing: border-box;
+  font-size: 14px;
+  line-height: 1.65;
+  color: #4a5b63;            /* 真っ黒ではなく青みグレーの文字色 */
+}
+
+/* リストレイアウト */
+.update-list {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+/* 日付部分 */
+.update-list dt {
+  width: 95px;
+  font-weight: bold;
+  color: #5c97b2;            /* ナチュラルな水色 */
+  margin-bottom: 8px;
+}
+
+/* 更新内容部分 */
+.update-list dd {
+  width: calc(100% - 95px);
+  margin: 0 0 8px 0;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed #d5e8f0; /* 水色の破線区切り */
+}
+
+/* 最後の行の下線は消す */
+.update-list dd:last-of-type {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+/* スクロールバー（Chrome, Edge, Safari用） */
+.update-box::-webkit-scrollbar {
+  width: 6px;
+}
+.update-box::-webkit-scrollbar-track {
+  background: #eaf4f8;       /* 薄い水色のレール */
+  border-radius: 3px;
+}
+.update-box::-webkit-scrollbar-thumb {
+  background: #a4cfdf;       /* やわらかい水色のつまみ */
+  border-radius: 3px;
+}
+.update-box::-webkit-scrollbar-thumb:hover {
+  background: #84bdd3;       /* カーソルを乗せたとき少し濃く */
 }
