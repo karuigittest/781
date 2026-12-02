@@ -916,4 +916,5 @@ hr::before {
 }
 ul {
   list-style: none;
+  padding-left: 0; /* 左側の余白をなくす場合 */
 }
