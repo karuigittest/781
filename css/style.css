@@ -914,3 +914,6 @@ hr::before {
 .update-box::-webkit-scrollbar-thumb:hover {
   background: #84bdd3;       /* カーソルを乗せたとき少し濃く */
 }
+ul {
+  list-style: none;
+}
